@@ -3,11 +3,7 @@
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-    <!-- Required for a foreground service on Android 9+ -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
-    <!-- Required when using the specialUse foreground-service type on Android 14+ -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <queries>
@@ -19,7 +15,8 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/nexus_logo"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="NEXUS GAME BOOSTER"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
