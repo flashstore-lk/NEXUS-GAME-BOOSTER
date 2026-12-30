@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Controller + energy core; kept inside the adaptive-icon safe zone. -->
+    <path
+        android:fillColor="#1B2D50"
+        android:strokeColor="#54E7F2"
+        android:strokeWidth="2.4"
+        android:pathData="M25,61 C25,48 32,40 44,40 L64,40 C76,40 83,48 83,61 L79,75 C77,82 71,84 66,80 L59,73 L49,73 L42,80 C37,84 31,82 29,75 Z" />
+
+    <path
+        android:fillColor="#54E7F2"
+        android:pathData="M34,52h7v-7h6v7h7v6h-7v7h-6v-7h-7z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,18 L65,33 L60,39 L48,39 L43,33 Z" />
+
+    <path
+        android:fillColor="#FF4FD8"
+        android:pathData="M51,76 L57,76 L54,89 Z" />
+</vector>
