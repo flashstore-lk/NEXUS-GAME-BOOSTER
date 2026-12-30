@@ -1,0 +1,54 @@
+NEXUS GAME BOOSTER — PHASE 1 PATCH
+
+Files included:
+1. app/src/main/AndroidManifest.xml
+2. app/src/main/java/com/nexus/gamebooster/HudService.kt
+
+Apply:
+- Replace the existing AndroidManifest.xml with the included file.
+- Replace the existing HudService.kt with the included file.
+- Keep app/src/main/res/drawable/nexus_logo.xml in place; the manifest now references it.
+
+QUICK CHECK BUTTON FIX (MainActivity.kt):
+In the Home composable, add this state near the existing battery/network values:
+
+    var showQuickCheck by remember { mutableStateOf(false) }
+
+Change the Quick Check button from:
+
+    Button(onClick={}, ...
+
+to:
+
+    Button(onClick={ showQuickCheck = true }, ...
+
+Then, near the end of the Home composable (inside its Page { ... } content), add:
+
+    if (showQuickCheck) {
+        AlertDialog(
+            onDismissRequest = { showQuickCheck = false },
+            title = { Text("Device Quick Check") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Battery: ${battery.first}")
+                    Text("Battery temperature: ${battery.second}")
+                    Text("Network: $network")
+                    Text("This is a status snapshot, not a performance benchmark.")
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showQuickCheck = false }) {
+                    Text("Close")
+                }
+            },
+            containerColor = CARD,
+            titleContentColor = Color.White,
+            textContentColor = Color.White
+        )
+    }
+
+Important:
+- The specialUse foreground-service type is intended for this user-enabled floating HUD.
+- If publishing through Google Play, review the current foreground-service declaration and policy requirements in Play Console.
+- This patch has not yet been compiled or tested on a physical Android device.
+- The existing GitHub Actions workflow uses Gradle 8.9 directly, so the missing Gradle wrapper does not prevent that workflow from invoking Gradle; adding a checked-in wrapper is still recommended for reproducible local builds.
