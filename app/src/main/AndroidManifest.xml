@@ -15,8 +15,8 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@drawable/nexus_logo"
+        android:roundIcon="@drawable/nexus_logo"
         android:label="NEXUS GAME BOOSTER"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
